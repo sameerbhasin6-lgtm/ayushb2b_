@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechForge AI Marketing System</title>
+    <style>
+        /* * COMBINED CSS STYLES
+         * Includes Design System and App Specific Styles
+         */
+        :root {
+          /* Primitive Color Tokens */
+          --color-white: rgba(255, 255, 255, 1);
+          --color-black: rgba(0, 0, 0, 1);
+          --color-cream-50: rgba(252, 252, 249, 1);
+          --color-cream-100: rgba(255, 255, 253, 1);
+          --color-gray-200: rgba(245, 245, 245, 1);
+          --color-gray-300: rgba(167, 169, 169, 1);
+          --color-gray-400: rgba(119, 124, 124, 1);
+          --color-slate-500: rgba(98, 108, 113, 1);
+          --color-brown-600: rgba(94, 82, 64, 1);
+          --color-charcoal-700: rgba(31, 33, 33, 1);
+          --color-charcoal-800: rgba(38, 40, 40, 1);
+          --color-slate-900: rgba(19, 52, 59, 1);
+          --color-teal-300: rgba(50, 184, 198, 1);
+          --color-teal-400: rgba(45, 166, 178, 1);
+          --color-teal-500: rgba(33, 128, 141, 1);
+          --color-teal-600: rgba(29, 116, 128, 1);
+          --color-teal-700: rgba(26, 104, 115, 1);
+          --color-teal-800: rgba(41, 150, 161, 1);
+          --color-red-400: rgba(255, 84, 89, 1);
+          --color-red-500: rgba(192, 21, 47, 1);
+          --color-orange-400: rgba(230, 129, 97, 1);
+          --color-orange-500: rgba(168, 75, 47, 1);
+
+          /* RGB versions for opacity control */
+          --color-brown-600-rgb: 94, 82, 64;
+          --color-teal-500-rgb: 33, 128, 141;
+          --color-slate-900-rgb: 19, 52, 59;
+          --color-slate-500-rgb: 98, 108, 113;
+          --color-red-500-rgb: 192, 21, 47;
+          --color-red-400-rgb: 255, 84, 89;
+          --color-orange-500-rgb: 168, 75, 47;
+          --color-orange-400-rgb: 230, 129, 97;
+
+          /* Background color tokens (Light Mode) */
+          --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+          --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+          --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+          --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+          --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+          --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+          --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+          --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+          /* Semantic Color Tokens (Light Mode) */
+          --color-background: var(--color-cream-50);
+          --color-surface: var(--color-cream-100);
+          --color-text: var(--color-slate-900);
+          --color-text-secondary: var(--color-slate-500);
+          --color-primary: var(--color-teal-500);
+          --color-primary-hover: var(--color-teal-600);
+          --color-primary-active: var(--color-teal-700);
+          --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+          --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+          --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+          --color-btn-primary-text: var(--color-cream-50);
+          --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-error: var(--color-red-500);
+          --color-success: var(--color-teal-500);
+          --color-warning: var(--color-orange-500);
+          --color-info: var(--color-slate-500);
+          --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+          --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+          /* Common style patterns */
+          --focus-ring: 0 0 0 3px var(--color-focus-ring);
+          --focus-outline: 2px solid var(--color-primary);
+          --status-bg-opacity: 0.15;
+          --status-border-opacity: 0.25;
+          --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+          --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+          /* RGB versions for opacity control */
+          --color-success-rgb: 33, 128, 141;
+          --color-error-rgb: 192, 21, 47;
+          --color-warning-rgb: 168, 75, 47;
+          --color-info-rgb: 98, 108, 113;
+
+          /* Typography */
+          --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+            BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+            Monaco, Consolas, monospace;
+          --font-size-xs: 11px;
+          --font-size-sm: 12px;
+          --font-size-base: 14px;
+          --font-size-md: 14px;
+          --font-size-lg: 16px;
+          --font-size-xl: 18px;
+          --font-size-2xl: 20px;
+          --font-size-3xl: 24px;
+          --font-size-4xl: 30px;
+          --font-weight-normal: 400;
+          --font-weight-medium: 500;
+          --font-weight-semibold: 550;
+          --font-weight-bold: 600;
+          --line-height-tight: 1.2;
+          --line-height-normal: 1.5;
+          --letter-spacing-tight: -0.01em;
+
+          /* Spacing */
+          --space-0: 0;
+          --space-1: 1px;
+          --space-2: 2px;
+          --space-4: 4px;
+          --space-6: 6px;
+          --space-8: 8px;
+          --space-10: 10px;
+          --space-12: 12px;
+          --space-16: 16px;
+          --space-20: 20px;
+          --space-24: 24px;
+          --space-32: 32px;
+
+          /* Border Radius */
+          --radius-sm: 6px;
+          --radius-base: 8px;
+          --radius-md: 10px;
+          --radius-lg: 12px;
+          --radius-full: 9999px;
+
+          /* Shadows */
+          --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+          --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+          --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+            0 2px 4px -1px rgba(0, 0, 0, 0.02);
+          --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+            0 4px 6px -2px rgba(0, 0, 0, 0.02);
+          --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+          /* Animation */
+          --duration-fast: 150ms;
+          --duration-normal: 250ms;
+          --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+          /* Layout */
+          --container-sm: 640px;
+          --container-md: 768px;
+          --container-lg: 1024px;
+          --container-xl: 1280px;
+        }
+
+        /* Dark mode colors */
+        @media (prefers-color-scheme: dark) {
+          :root {
+            /* RGB versions for opacity control (Dark Mode) */
+            --color-gray-400-rgb: 119, 124, 124;
+            --color-teal-300-rgb: 50, 184, 198;
+            --color-gray-300-rgb: 167, 169, 169;
+            --color-gray-200-rgb: 245, 245, 245;
+
+            /* Background color tokens (Dark Mode) */
+            --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+            --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+            --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+            --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+            --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+            --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+            --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+            --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+            /* Semantic Color Tokens (Dark Mode) */
+            --color-background: var(--color-charcoal-700);
+            --color-surface: var(--color-charcoal-800);
+            --color-text: var(--color-gray-200);
+            --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+            --color-primary: var(--color-teal-300);
+            --color-primary-hover: var(--color-teal-400);
+            --color-primary-active: var(--color-teal-800);
+            --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+            --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+            --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+            --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+            --color-error: var(--color-red-400);
+            --color-success: var(--color-teal-300);
+            --color-warning: var(--color-orange-400);
+            --color-info: var(--color-gray-300);
+            --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+            --color-btn-primary-text: var(--color-slate-900);
+            --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+            --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+            --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+            --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+            --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+            /* Common style patterns - updated for dark mode */
+            --focus-ring: 0 0 0 3px var(--color-focus-ring);
+            --focus-outline: 2px solid var(--color-primary);
+            --status-bg-opacity: 0.15;
+            --status-border-opacity: 0.25;
+            --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+            /* RGB versions for dark mode */
+            --color-success-rgb: var(--color-teal-300-rgb);
+            --color-error-rgb: var(--color-red-400-rgb);
+            --color-warning-rgb: var(--color-orange-400-rgb);
+            --color-info-rgb: var(--color-gray-300-rgb);
+          }
+        }
+
+        /* Base styles */
+        html {
+          font-size: var(--font-size-base);
+          font-family: var(--font-family-base);
+          line-height: var(--line-height-normal);
+          color: var(--color-text);
+          background-color: var(--color-background);
+          -webkit-font-smoothing: antialiased;
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          padding: 0;
+        }
+
+        *,
+        *::before,
+        *::after {
+          box-sizing: inherit;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+          margin: 0;
+          font-weight: var(--font-weight-semibold);
+          line-height: var(--line-height-tight);
+          color: var(--color-text);
+          letter-spacing: var(--letter-spacing-tight);
+        }
+
+        h1 { font-size: var(--font-size-4xl); }
+        h2 { font-size: var(--font-size-3xl); }
+        h3 { font-size: var(--font-size-2xl); }
+        h4 { font-size: var(--font-size-xl); }
+        h5 { font-size: var(--font-size-lg); }
+        h6 { font-size: var(--font-size-md); }
+
+        p { margin: 0 0 var(--space-16) 0; }
+
+        a {
+          color: var(--color-primary);
+          text-decoration: none;
+          transition: color var(--duration-fast) var(--ease-standard);
+        }
+        a:hover { color: var(--color-primary-hover); }
+
+        /* Buttons */
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: var(--space-8) var(--space-16);
+          border-radius: var(--radius-base);
+          font-size: var(--font-size-base);
+          font-weight: 500;
+          line-height: 1.5;
+          cursor: pointer;
+          transition: all var(--duration-normal) var(--ease-standard);
+          border: none;
+          text-decoration: none;
+          position: relative;
+        }
+        .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+        .btn--primary { background: var(--color-primary); color: var(--color-btn-primary-text); }
+        .btn--primary:hover { background: var(--color-primary-hover); }
+        .btn--primary:active { background: var(--color-primary-active); }
+        .btn--secondary { background: var(--color-secondary); color: var(--color-text); }
+        .btn--secondary:hover { background: var(--color-secondary-hover); }
+        .btn--secondary:active { background: var(--color-secondary-active); }
+        .btn--sm { padding: var(--space-4) var(--space-12); font-size: var(--font-size-sm); border-radius: var(--radius-sm); }
+        .btn--full-width { width: 100%; }
+
+        /* Form elements */
+        .form-control {
+          display: block;
+          width: 100%;
+          padding: var(--space-8) var(--space-12);
+          font-size: var(--font-size-md);
+          line-height: 1.5;
+          color: var(--color-text);
+          background-color: var(--color-surface);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-base);
+          transition: border-color var(--duration-fast) var(--ease-standard);
+        }
+        select.form-control {
+          padding-right: var(--space-32);
+          -webkit-appearance: none;
+          appearance: none;
+          background-image: var(--select-caret-light);
+          background-repeat: no-repeat;
+          background-position: right var(--space-12) center;
+          background-size: 16px;
+        }
+        @media (prefers-color-scheme: dark) {
+          select.form-control { background-image: var(--select-caret-dark); }
+        }
+        .form-control:focus { border-color: var(--color-primary); outline: var(--focus-outline); }
+        .form-label { display: block; margin-bottom: var(--space-8); font-weight: var(--font-weight-medium); font-size: var(--font-size-sm); }
+        .form-group { margin-bottom: var(--space-16); }
+
+        .form-range {
+          width: 100%;
+          height: 6px;
+          background: var(--color-secondary);
+          border-radius: var(--radius-full);
+          outline: none;
+          -webkit-appearance: none;
+        }
+        .form-range::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          width: 20px;
+          height: 20px;
+          background: var(--color-primary);
+          cursor: pointer;
+          border-radius: var(--radius-full);
+        }
+        .range-value { text-align: right; margin-top: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+        .checkbox-label { display: flex; align-items: center; gap: var(--space-8); cursor: pointer; }
+        .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+
+        /* Cards */
+        .card {
+          background-color: var(--color-surface);
+          border-radius: var(--radius-lg);
+          border: 1px solid var(--color-card-border);
+          box-shadow: var(--shadow-sm);
+          overflow: hidden;
+          transition: box-shadow var(--duration-normal) var(--ease-standard);
+        }
+        .card:hover { box-shadow: var(--shadow-md); }
+        .card__body { padding: var(--space-16); }
+        .card__header { padding: var(--space-16); border-bottom: 1px solid var(--color-card-border-inner); display: flex; justify-content: space-between; align-items: center; }
+
+        /* App Container & Sidebar */
+        .app-container { display: flex; min-height: 100vh; }
+        .sidebar {
+          width: 260px;
+          background-color: var(--color-surface);
+          border-right: 1px solid var(--color-border);
+          padding: var(--space-24);
+          flex-shrink: 0;
+        }
+        .logo h1 { font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: var(--color-primary); margin-bottom: var(--space-4); }
+        .logo p { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-32); }
+        .nav-menu { display: flex; flex-direction: column; gap: var(--space-4); }
+        .nav-btn {
+          display: flex; align-items: center; gap: var(--space-12);
+          padding: var(--space-12) var(--space-16);
+          background: transparent; border: none; border-radius: var(--radius-base);
+          font-size: var(--font-size-base); font-weight: var(--font-weight-medium);
+          color: var(--color-text); cursor: pointer; text-align: left;
+          transition: all var(--duration-fast) var(--ease-standard);
+        }
+        .nav-btn:hover { background-color: var(--color-secondary); }
+        .nav-btn.active { background-color: var(--color-primary); color: var(--color-btn-primary-text); }
+        .nav-icon { font-size: var(--font-size-xl); }
+
+        /* Main Content */
+        .main-content { flex: 1; padding: var(--space-32); overflow-y: auto; max-width: 1400px; margin: 0 auto; }
+        .view { display: none; }
+        .view.active { display: block; }
+        .view-header { margin-bottom: var(--space-32); }
+        .view-header h2 { font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); margin-bottom: var(--space-8); }
+        .view-subtitle { font-size: var(--font-size-lg); color: var(--color-text-secondary); }
+
+        /* Metrics */
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-20); margin-bottom: var(--space-32); }
+        .metric-card {
+          background-color: var(--color-surface); border: 1px solid var(--color-card-border);
+          border-radius: var(--radius-lg); padding: var(--space-20);
+          display: flex; align-items: center; gap: var(--space-16);
+          box-shadow: var(--shadow-sm); transition: box-shadow var(--duration-normal) var(--ease-standard);
+        }
+        .metric-card:hover { box-shadow: var(--shadow-md); }
+        .metric-icon { width: 56px; height: 56px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-3xl); flex-shrink: 0; }
+        .metric-content { flex: 1; }
+        .metric-label { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4); }
+        .metric-value { font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-text); }
+
+        /* Specialized Layouts */
+        .two-column-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-24); }
+        @media (max-width: 1024px) { .two-column-layout { grid-template-columns: 1fr; } }
+        .score-display { display: flex; justify-content: center; margin-bottom: var(--space-24); }
+        .score-circle {
+          width: 180px; height: 180px; border-radius: var(--radius-full);
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          border: 4px solid var(--color-border); position: relative;
+        }
+        .score-number { font-size: 48px; font-weight: var(--font-weight-bold); line-height: 1; }
+        .score-grade { font-size: var(--font-size-xl); font-weight: var(--font-weight-medium); margin-top: var(--space-4); }
+
+        /* Tables */
+        .table-container { overflow-x: auto; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+        .data-table th {
+          text-align: left; padding: var(--space-12); font-weight: var(--font-weight-semibold);
+          border-bottom: 2px solid var(--color-border); color: var(--color-text-secondary);
+          font-size: var(--font-size-xs); text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .data-table td { padding: var(--space-12); border-bottom: 1px solid var(--color-card-border-inner); }
+        .data-table tr:hover { background-color: var(--color-bg-1); }
+
+        /* Utilities */
+        .status { display: inline-flex; align-items: center; padding: var(--space-4) var(--space-8); border-radius: var(--radius-full); font-weight: var(--font-weight-medium); font-size: var(--font-size-xs); }
+        .grade-a-plus { background: rgba(34, 197, 94, 0.15); color: rgb(34, 197, 94); }
+        .grade-a { background: rgba(34, 197, 94, 0.12); color: rgb(34, 197, 94); }
+        .grade-b-plus { background: rgba(59, 130, 246, 0.15); color: rgb(59, 130, 246); }
+        .grade-b { background: rgba(245, 158, 11, 0.15); color: rgb(245, 158, 11); }
+        .grade-c { background: rgba(249, 115, 22, 0.15); color: rgb(249, 115, 22); }
+        .grade-d { background: rgba(239, 68, 68, 0.15); color: rgb(239, 68, 68); }
+        
+        .section-title { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-12); margin-top: var(--space-24); }
+
+        /* Factor Bars */
+        .factor-item { margin-bottom: var(--space-12); }
+        .factor-header { display: flex; justify-content: space-between; margin-bottom: var(--space-4); font-size: var(--font-size-sm); }
+        .factor-bar { height: 8px; background: var(--color-secondary); border-radius: var(--radius-full); overflow: hidden; }
+        .factor-fill { height: 100%; background: var(--color-primary); border-radius: var(--radius-full); transition: width var(--duration-normal) var(--ease-standard); }
+
+        /* CLV & Churn Specifics */
+        .clv-display { text-align: center; padding: var(--space-24); background: var(--color-bg-3); border-radius: var(--radius-lg); margin-bottom: var(--space-24); }
+        .churn-display { text-align: center; padding: var(--space-24); position: relative; }
+        .segment-badge { display: inline-block; padding: var(--space-8) var(--space-20); border-radius: var(--radius-full); font-weight: var(--font-weight-semibold); font-size: var(--font-size-base); }
+        .segment-badge.platinum { background: linear-gradient(135deg, #FFD700, #FFA500); color: var(--color-slate-900); }
+        .segment-badge.gold { background: linear-gradient(135deg, #C0C0C0, #A8A8A8); color: var(--color-slate-900); }
+        .segment-badge.silver { background: linear-gradient(135deg, #CD7F32, #B8860B); color: var(--color-cream-100); }
+        .segment-badge.bronze { background: var(--color-secondary); color: var(--color-text); }
+
+        .risk-badge { display: inline-block; padding: var(--space-8) var(--space-20); border-radius: var(--radius-full); font-weight: var(--font-weight-semibold); font-size: var(--font-size-base); }
+        .risk-badge.critical { background: rgba(var(--color-error-rgb), 0.15); color: var(--color-error); border: 2px solid var(--color-error); }
+        .risk-badge.high { background: rgba(var(--color-warning-rgb), 0.15); color: var(--color-warning); border: 2px solid var(--color-warning); }
+        .risk-badge.medium { background: rgba(245, 158, 11, 0.15); color: rgb(245, 158, 11); border: 2px solid rgb(245, 158, 11); }
+        .risk-badge.low { background: rgba(var(--color-success-rgb), 0.15); color: var(--color-success); border: 2px solid var(--color-success); }
+
+        .year-bar { margin-bottom: var(--space-12); }
+        .year-header { display: flex; justify-content: space-between; margin-bottom: var(--space-4); font-size: var(--font-size-sm); }
+        .year-progress { height: 24px; background: var(--color-secondary); border-radius: var(--radius-base); overflow: hidden; }
+        .year-fill { height: 100%; background: var(--color-primary); display: flex; align-items: center; padding: 0 var(--space-8); color: var(--color-btn-primary-text); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
+        
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background-color: var(--color-surface); border-radius: var(--radius-lg); max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+        .modal-header { padding: var(--space-20); border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-close { background: none; border: none; font-size: var(--font-size-3xl); cursor: pointer; color: var(--color-text-secondary); line-height: 1; }
+        .modal-body { padding: var(--space-20); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+          .app-container { flex-direction: column; }
+          .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--color-border); }
+          .metrics-grid { grid-template-columns: 1fr; }
+          .result-metrics { grid-template-columns: 1fr; }
+          .segmentation-grid { grid-template-columns: 1fr; }
+          .recommendation-grid { grid-template-columns: 1fr; }
+          .allocation-grid { grid-template-columns: 1fr; }
+          .dashboard-charts { grid-template-columns: 1fr; }
+        }
+        
+        @font-face {
+          font-family: 'FKGroteskNeue';
+          src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>TechForge AI</h1>
+                <p>Marketing System</p>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-view="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-view="lead-scoring">
+                    <span class="nav-icon">🎯</span>
+                    <span>Lead Scoring</span>
+                </button>
+                <button class="nav-btn" data-view="clv-prediction">
+                    <span class="nav-icon">💰</span>
+                    <span>CLV Prediction</span>
+                </button>
+                <button class="nav-btn" data-view="churn-analysis">
+                    <span class="nav-icon">⚠️</span>
+                    <span>Churn Analysis</span>
+                </button>
+                <button class="nav-btn" data-view="recommendations">
+                    <span class="nav-icon">✨</span>
+                    <span>Recommendations</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div id="dashboard" class="view active">
+                <div class="view-header">
+                    <h2>Dashboard Overview</h2>
+                    <p class="view-subtitle">Real-time insights into your marketing and sales performance</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-1);">📈</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Total Leads Processed</div>
+                            <div class="metric-value">5,000</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-2);">⭐</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Average Lead Score</div>
+                            <div class="metric-value">64.5</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-3);">🏆</div>
+                        <div class="metric-content">
+                            <div class="metric-label">High Priority Leads (A/A+)</div>
+                            <div class="metric-value">18%</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-4);">💵</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Predicted CLV (Total)</div>
+                            <div class="metric-value">$437.5M</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-5);">📊</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Conversion Rate Improvement</div>
+                            <div class="metric-value">+153%</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: var(--color-bg-6);">🔔</div>
+                        <div class="metric-content">
+                            <div class="metric-label">Churn Risk Alerts</div>
+                            <div class="metric-value">12</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Lead Score Distribution</h3>
+                            <canvas id="leadDistributionChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Model Performance</h3>
+                            <div class="performance-metrics">
+                                <div class="performance-item">
+                                    <div class="performance-label">Lead Scoring Accuracy</div>
+                                    <div class="performance-bar">
+                                        <div class="performance-fill" style="width: 90.68%;"></div>
+                                    </div>
+                                    <div class="performance-value">90.68%</div>
+                                </div>
+                                <div class="performance-item">
+                                    <div class="performance-label">CLV Prediction R²</div>
+                                    <div class="performance-bar">
+                                        <div class="performance-fill" style="width: 87%;"></div>
+                                    </div>
+                                    <div class="performance-value">0.87</div>
+                                </div>
+                                <div class="performance-item">
+                                    <div class="performance-label">Churn Prediction Accuracy</div>
+                                    <div class="performance-bar">
+                                        <div class="performance-fill" style="width: 86.5%;"></div>
+                                    </div>
+                                    <div class="performance-value">86.5%</div>
+                                </div>
+                            </div>
+                            <div class="update-timestamp">Last updated: November 20, 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lead-scoring" class="view">
+                <div class="view-header">
+                    <h2>Lead Scoring System</h2>
+                    <p class="view-subtitle">AI-powered lead qualification and prioritization</p>
+                </div>
+
+                <div class="two-column-layout">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Score New Lead</h3>
+                        </div>
+                        <div class="card__body">
+                            <form id="leadScoringForm">
+                                <div class="form-group">
+                                    <label class="form-label">Company Name</label>
+                                    <input type="text" class="form-control" id="companyName" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Industry</label>
+                                    <select class="form-control" id="industry" required>
+                                        <option value="">Select Industry</option>
+                                        <option value="Automotive">Automotive</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="FMCG">FMCG</option>
+                                        <option value="Pharmaceuticals">Pharmaceuticals</option>
+                                        <option value="Textiles">Textiles</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Company Size</label>
+                                    <select class="form-control" id="companySize" required>
+                                        <option value="">Select Company Size</option>
+                                        <option value="small">Small (50-200 employees)</option>
+                                        <option value="medium">Medium (201-1000 employees)</option>
+                                        <option value="large">Large (1001-5000 employees)</option>
+                                        <option value="enterprise">Enterprise (5000+ employees)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Annual Revenue (₹ Lakhs)</label>
+                                    <input type="number" class="form-control" id="annualRevenue" min="0" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label checkbox-label">
+                                        <input type="checkbox" id="demoRequested">
+                                        <span>Demo Requested</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Pricing Page Visits (0-50)</label>
+                                    <input type="number" class="form-control" id="pricingVisits" min="0" max="50" value="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Email Click Rate (%)</label>
+                                    <input type="range" class="form-range" id="emailClickRate" min="0" max="100" value="0">
+                                    <div class="range-value"><span id="emailClickRateValue">0</span>%</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Website Visits (Last 30 Days)</label>
+                                    <input type="number" class="form-control" id="websiteVisits" min="0" max="100" value="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Content Downloads (0-20)</label>
+                                    <input type="number" class="form-control" id="contentDownloads" min="0" max="20" value="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Days Since First Touch</label>
+                                    <input type="number" class="form-control" id="daysSinceFirstTouch" min="0" max="365" value="0">
+                                </div>
+
+                                <button type="submit" class="btn btn--primary btn--full-width">Calculate Lead Score</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div id="leadScoreResults" class="card" style="display: none;">
+                            <div class="card__header">
+                                <h3>Scoring Results</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="score-display">
+                                    <div class="score-circle" id="scoreCircle">
+                                        <div class="score-number" id="scoreNumber">0</div>
+                                        <div class="score-grade" id="scoreGrade">-</div>
+                                    </div>
+                                </div>
+
+                                <div class="result-metrics">
+                                    <div class="result-metric">
+                                        <div class="result-label">Conversion Probability</div>
+                                        <div class="result-value" id="conversionProb">0%</div>
+                                    </div>
+                                    <div class="result-metric">
+                                        <div class="result-label">Confidence Interval</div>
+                                        <div class="result-value" id="confidenceInterval">-</div>
+                                    </div>
+                                    <div class="result-metric">
+                                        <div class="result-label">Sales Cycle (Days)</div>
+                                        <div class="result-value" id="salesCycle">-</div>
+                                    </div>
+                                </div>
+
+                                <div class="section-title">Top Contributing Factors</div>
+                                <div id="contributingFactors"></div>
+
+                                <div class="section-title">Recommended Actions</div>
+                                <div id="recommendedActions"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: var(--space-24);">
+                    <div class="card__header">
+                        <h3>Sample Scored Leads</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Company Name</th>
+                                        <th>Industry</th>
+                                        <th>Score</th>
+                                        <th>Grade</th>
+                                        <th>Conversion Probability</th>
+                                        <th>Priority Action</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sampleLeadsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="clv-prediction" class="view">
+                <div class="view-header">
+                    <h2>Customer Lifetime Value Prediction</h2>
+                    <p class="view-subtitle">Predict and optimize customer value over time</p>
+                </div>
+
+                <div class="two-column-layout">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Customer Information</h3>
+                        </div>
+                        <div class="card__body">
+                            <form id="clvPredictionForm">
+                                <div class="form-group">
+                                    <label class="form-label">Customer Name</label>
+                                    <input type="text" class="form-control" id="customerName" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Industry</label>
+                                    <select class="form-control" id="clvIndustry" required>
+                                        <option value="">Select Industry</option>
+                                        <option value="Automotive">Automotive</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="FMCG">FMCG</option>
+                                        <option value="Pharmaceuticals">Pharmaceuticals</option>
+                                        <option value="Textiles">Textiles</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Initial Purchase Value (₹ Lakhs)</label>
+                                    <input type="number" class="form-control" id="initialPurchase" min="0" step="0.1" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Purchase Frequency (Per Year)</label>
+                                    <input type="number" class="form-control" id="purchaseFrequency" min="1" max="52" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Average Order Value (₹ Lakhs)</label>
+                                    <input type="number" class="form-control" id="avgOrderValue" min="0" step="0.1" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Product Categories Used (1-8)</label>
+                                    <input type="number" class="form-control" id="productCategories" min="1" max="8" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Support Service Subscription</label>
+                                    <select class="form-control" id="supportService" required>
+                                        <option value="">Select Option</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="no">No</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Contract Length (Years)</label>
+                                    <select class="form-control" id="contractLength" required>
+                                        <option value="">Select Duration</option>
+                                        <option value="1">1 Year</option>
+                                        <option value="2">2 Years</option>
+                                        <option value="3">3 Years</option>
+                                        <option value="4">4 Years</option>
+                                        <option value="5">5 Years</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Payment Timeliness</label>
+                                    <select class="form-control" id="paymentTimeliness" required>
+                                        <option value="">Select Payment Behavior</option>
+                                        <option value="always">Always On-Time</option>
+                                        <option value="occasional">Occasional Delays</option>
+                                        <option value="frequent">Frequent Delays</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Usage Trend</label>
+                                    <select class="form-control" id="usageTrend" required>
+                                        <option value="">Select Trend</option>
+                                        <option value="growing">Growing</option>
+                                        <option value="stable">Stable</option>
+                                        <option value="declining">Declining</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Referral Made</label>
+                                    <select class="form-control" id="referralMade" required>
+                                        <option value="">Select Option</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="no">No</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn--primary btn--full-width">Predict CLV</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div id="clvResults" class="card" style="display: none;">
+                            <div class="card__header">
+                                <h3>CLV Prediction Results</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="clv-display">
+                                    <div class="clv-label">5-Year Customer Lifetime Value</div>
+                                    <div class="clv-value" id="clvValue">₹0 Cr</div>
+                                    <div class="clv-usd" id="clvUsd">$0</div>
+                                    <div class="segment-badge" id="segmentBadge">Bronze</div>
+                                </div>
+
+                                <div class="section-title">CLV Breakdown by Year</div>
+                                <div id="clvBreakdown"></div>
+
+                                <div class="section-title">Key Value Drivers</div>
+                                <div id="valueDrivers"></div>
+
+                                <div class="section-title">Engagement Strategy</div>
+                                <div id="engagementStrategy"></div>
+
+                                <div class="section-title">Upsell Opportunities</div>
+                                <div id="upsellOpportunities"></div>
+
+                                <div class="retention-priority" id="retentionPriority"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: var(--space-24);">
+                    <div class="card__header">
+                        <h3>Customer Segmentation</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="segmentation-grid">
+                            <div class="segment-chart">
+                                <canvas id="segmentationChart" width="300" height="300"></canvas>
+                            </div>
+                            <div class="segment-details">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Segment</th>
+                                            <th>Customers</th>
+                                            <th>Avg CLV</th>
+                                            <th>Budget %</th>
+                                            <th>Key Strategy</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="segment-label platinum">Platinum</span></td>
+                                            <td>125</td>
+                                            <td>₹2.5 Cr</td>
+                                            <td>45%</td>
+                                            <td>Dedicated account manager</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="segment-label gold">Gold</span></td>
+                                            <td>340</td>
+                                            <td>₹1.4 Cr</td>
+                                            <td>30%</td>
+                                            <td>Named account executive</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="segment-label silver">Silver</span></td>
+                                            <td>890</td>
+                                            <td>₹0.75 Cr</td>
+                                            <td>18%</td>
+                                            <td>Regional manager</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="segment-label bronze">Bronze</span></td>
+                                            <td>1645</td>
+                                            <td>₹0.35 Cr</td>
+                                            <td>7%</td>
+                                            <td>Standard support</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="churn-analysis" class="view">
+                <div class="view-header">
+                    <h2>Churn Risk Analysis</h2>
+                    <p class="view-subtitle">Identify and prevent customer churn with predictive analytics</p>
+                </div>
+
+                <div class="two-column-layout">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Customer Risk Assessment</h3>
+                        </div>
+                        <div class="card__body">
+                            <form id="churnAnalysisForm">
+                                <div class="form-group">
+                                    <label class="form-label">Customer Name</label>
+                                    <input type="text" class="form-control" id="churnCustomerName" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Last Purchase Date</label>
+                                    <input type="date" class="form-control" id="lastPurchaseDate" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Usage Decline (%)</label>
+                                    <input type="range" class="form-range" id="usageDecline" min="0" max="100" value="0">
+                                    <div class="range-value"><span id="usageDeclineValue">0</span>%</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Support Tickets (Last 90 Days)</label>
+                                    <input type="number" class="form-control" id="supportTickets" min="0" value="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Payment Delays (Count)</label>
+                                    <input type="number" class="form-control" id="paymentDelays" min="0" value="0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Engagement Score (0-100)</label>
+                                    <input type="range" class="form-range" id="engagementScore" min="0" max="100" value="50">
+                                    <div class="range-value"><span id="engagementScoreValue">50</span></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Contract Renewal Date</label>
+                                    <input type="date" class="form-control" id="contractRenewalDate" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">NPS Score (0-10)</label>
+                                    <input type="number" class="form-control" id="npsScore" min="0" max="10" value="7">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Recent Communication</label>
+                                    <select class="form-control" id="recentCommunication" required>
+                                        <option value="">Select Timeframe</option>
+                                        <option value="week">Within week</option>
+                                        <option value="1-4weeks">1-4 weeks</option>
+                                        <option value="1-3months">1-3 months</option>
+                                        <option value="3+months">3+ months</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn--primary btn--full-width">Analyze Risk</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div id="churnResults" class="card" style="display: none;">
+                            <div class="card__header">
+                                <h3>Churn Risk Assessment</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="churn-display">
+                                    <canvas id="churnGauge" width="200" height="200"></canvas>
+                                    <div class="churn-percentage" id="churnPercentage">0%</div>
+                                    <div class="risk-badge" id="riskBadge">Low</div>
+                                </div>
+
+                                <div class="result-metrics">
+                                    <div class="result-metric">
+                                        <div class="result-label">Days Until Predicted Churn</div>
+                                        <div class="result-value" id="daysToChurn">-</div>
+                                    </div>
+                                    <div class="result-metric">
+                                        <div class="result-label">Intervention Window</div>
+                                        <div class="result-value" id="interventionWindow">-</div>
+                                    </div>
+                                    <div class="result-metric">
+                                        <div class="result-label">Revenue at Risk</div>
+                                        <div class="result-value" id="revenueAtRisk">-</div>
+                                    </div>
+                                </div>
+
+                                <div class="section-title">Top Churn Risk Factors</div>
+                                <div id="churnFactors"></div>
+
+                                <div class="section-title">Recommended Retention Actions</div>
+                                <div id="retentionActions"></div>
+
+                                <div class="section-title">Retention Investment</div>
+                                <div id="retentionCost"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: var(--space-24);">
+                    <div class="card__header">
+                        <h3>At-Risk Customers Dashboard</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer Name</th>
+                                        <th>Churn Probability</th>
+                                        <th>Risk Level</th>
+                                        <th>Days to Churn</th>
+                                        <th>Revenue at Risk</th>
+                                        <th>Intervention Status</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="atRiskCustomersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="recommendations" class="view">
+                <div class="view-header">
+                    <h2>Action Recommendations</h2>
+                    <p class="view-subtitle">Data-driven insights for sales and marketing optimization</p>
+                </div>
+
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Lead Prioritization Queue</h3>
+                        <div class="header-actions">
+                            <button class="btn btn--secondary btn--sm">Assign to Sales Rep</button>
+                            <button class="btn btn--secondary btn--sm">Add to Campaign</button>
+                        </div>
+                    </div>
+                    <div class="card__body">
+                        <div class="table-container">
+                            <table class="data-table sortable-table">
+                                <thead>
+                                    <tr>
+                                        <th>Company</th>
+                                        <th>Industry</th>
+                                        <th class="sortable">Score ↕</th>
+                                        <th class="sortable">Grade</th>
+                                        <th class="sortable">Days Waiting ↕</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leadQueueTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: var(--space-24);">
+                    <div class="card__header">
+                        <h3>Marketing Campaign Recommendations</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="recommendation-grid">
+                            <div class="recommendation-section">
+                                <h4>Personalization by Segment</h4>
+                                <div class="recommendation-list">
+                                    <div class="recommendation-item">
+                                        <strong>A+ Grade Leads:</strong> Executive-level personalization, industry-specific ROI data
+                                    </div>
+                                    <div class="recommendation-item">
+                                        <strong>A/B+ Grade Leads:</strong> Technical specifications, case studies from similar companies
+                                    </div>
+                                    <div class="recommendation-item">
+                                        <strong>B/C Grade Leads:</strong> Educational content, industry trends, product comparisons
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="recommendation-section">
+                                <h4>Optimal Send Times</h4>
+                                <div class="recommendation-list">
+                                    <div class="recommendation-item">
+                                        <strong>Manufacturing Decision Makers:</strong> Tuesday-Thursday, 10:00 AM - 11:30 AM IST
+                                    </div>
+                                    <div class="recommendation-item">
+                                        <strong>Technical Evaluators:</strong> Wednesday-Friday, 2:00 PM - 4:00 PM IST
+                                    </div>
+                                    <div class="recommendation-item">
+                                        <strong>C-Suite Executives:</strong> Monday-Tuesday, 7:00 AM - 9:00 AM IST
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="recommendation-section">
+                                <h4>Content by Buying Stage</h4>
+                                <div class="stage-content">
+                                    <div class="stage-item">
+                                        <div class="stage-name">Awareness Stage</div>
+                                        <div class="content-tags">
+                                            <span class="tag">Industry Reports</span>
+                                            <span class="tag">Market Analysis</span>
+                                            <span class="tag">Blog Posts</span>
+                                            <span class="tag">Infographics</span>
+                                        </div>
+                                    </div>
+                                    <div class="stage-item">
+                                        <div class="stage-name">Consideration Stage</div>
+                                        <div class="content-tags">
+                                            <span class="tag">Case Studies</span>
+                                            <span class="tag">Webinars</span>
+                                            <span class="tag">Comparison Guides</span>
+                                            <span class="tag">White Papers</span>
+                                        </div>
+                                    </div>
+                                    <div class="stage-item">
+                                        <div class="stage-name">Decision Stage</div>
+                                        <div class="content-tags">
+                                            <span class="tag">Product Demos</span>
+                                            <span class="tag">ROI Calculators</span>
+                                            <span class="tag">Free Trials</span>
+                                            <span class="tag">Pricing Guides</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="recommendation-section">
+                                <h4>Channel Mix Optimization</h4>
+                                <div class="channel-allocation">
+                                    <div class="channel-item">
+                                        <div class="channel-header">
+                                            <span class="channel-name">Email Marketing</span>
+                                            <span class="channel-percent">45%</span>
+                                        </div>
+                                        <div class="channel-bar">
+                                            <div class="channel-fill" style="width: 45%; background: var(--color-primary);"></div>
+                                        </div>
+                                    </div>
+                                    <div class="channel-item">
+                                        <div class="channel-header">
+                                            <span class="channel-name">LinkedIn Outreach</span>
+                                            <span class="channel-percent">30%</span>
+                                        </div>
+                                        <div class="channel-bar">
+                                            <div class="channel-fill" style="width: 30%; background: var(--color-primary);"></div>
+                                        </div>
+                                    </div>
+                                    <div class="channel-item">
+                                        <div class="channel-header">
+                                            <span class="channel-name">Targeted Ads</span>
+                                            <span class="channel-percent">15%</span>
+                                        </div>
+                                        <div class="channel-bar">
+                                            <div class="channel-fill" style="width: 15%; background: var(--color-primary);"></div>
+                                        </div>
+                                    </div>
+                                    <div class="channel-item">
+                                        <div class="channel-header">
+                                            <span class="channel-name">Direct Outreach</span>
+                                            <span class="channel-percent">10%</span>
+                                        </div>
+                                        <div class="channel-bar">
+                                            <div class="channel-fill" style="width: 10%; background: var(--color-primary);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: var(--space-24);">
+                    <div class="card__header">
+                        <h3>Resource Allocation Optimizer</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="allocation-grid">
+                            <div class="allocation-card">
+                                <h4>Budget Allocation by Segment</h4>
+                                <div class="allocation-list">
+                                    <div class="allocation-item">
+                                        <span>Platinum Customers (Top 5%)</span>
+                                        <strong>₹45L/month</strong>
+                                    </div>
+                                    <div class="allocation-item">
+                                        <span>Gold Customers (Next 15%)</span>
+                                        <strong>₹30L/month</strong>
+                                    </div>
+                                    <div class="allocation-item">
+                                        <span>Silver Customers (Next 30%)</span>
+                                        <strong>₹18L/month</strong>
+                                    </div>
+                                    <div class="allocation-item">
+                                        <span>Bronze &amp; Prospects (50%)</span>
+                                        <strong>₹7L/month</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="allocation-card">
+                                <h4>Sales Team Capacity</h4>
+                                <div class="capacity-metrics">
+                                    <div class="capacity-item">
+                                        <div class="capacity-label">Current Team Size</div>
+                                        <div class="capacity-value">24 reps</div>
+                                    </div>
+                                    <div class="capacity-item">
+                                        <div class="capacity-label">Recommended for Load</div>
+                                        <div class="capacity-value">28 reps</div>
+                                    </div>
+                                    <div class="capacity-item">
+                                        <div class="capacity-label">Utilization Rate</div>
+                                        <div class="capacity-value">87%</div>
+                                    </div>
+                                    <div class="capacity-item">
+                                        <div class="capacity-label">Optimal Utilization</div>
+                                        <div class="capacity-value">75-80%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="allocation-card">
+                                <h4>Marketing Spend ROI Projections</h4>
+                                <div class="roi-metrics">
+                                    <div class="roi-item">
+                                        <span>Email Campaigns</span>
+                                        <strong>4.2x ROI</strong>
+                                    </div>
+                                    <div class="roi-item">
+                                        <span>LinkedIn Ads</span>
+                                        <strong>3.8x ROI</strong>
+                                    </div>
+                                    <div class="roi-item">
+                                        <span>Content Marketing</span>
+                                        <strong>5.1x ROI</strong>
+                                    </div>
+                                    <div class="roi-item">
+                                        <span>Events &amp; Webinars</span>
+                                        <strong>3.2x ROI</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="allocation-card">
+                                <h4>Implementation Timeline</h4>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <strong>Week 1-2:</strong> Data integration and model validation
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <strong>Week 3-4:</strong> Sales team training and onboarding
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <strong>Week 5-6:</strong> Pilot program with top 20% leads
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <strong>Week 7-8:</strong> Full rollout and performance monitoring
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <button class="btn btn--primary">Generate PDF Report</button>
+                    <button class="btn btn--secondary">Export to CSV</button>
+                    <button class="btn btn--secondary">Share Dashboard</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="leadDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalLeadName">Lead Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalLeadDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        const appState = {
+        currentView: 'dashboard',
+        sampleLeads: [
+            { name: 'Mahindra Auto Components', industry: 'Automotive', score: 94, grade: 'A+', probability: 85, action: 'Schedule executive demo within 24 hours', daysWaiting: 2 },
+            { name: 'Bosch Electronics India', industry: 'Electronics', score: 88, grade: 'A', probability: 79, action: 'Send technical specifications and ROI calculator', daysWaiting: 5 },
+            { name: 'Tata Consumer Products', industry: 'FMCG', score: 76, grade: 'B+', probability: 68, action: 'Invite to upcoming product webinar', daysWaiting: 8 },
+            { name: 'Cipla Pharmaceuticals', industry: 'Pharmaceuticals', score: 67, grade: 'B', probability: 60, action: 'Send industry case study', daysWaiting: 12 },
+            { name: 'Arvind Textiles', industry: 'Textiles', score: 58, grade: 'C', probability: 52, action: 'Add to nurture email sequence', daysWaiting: 15 },
+            { name: 'Reliance Industries', industry: 'FMCG', score: 91, grade: 'A+', probability: 82, action: 'Arrange site visit and product demo', daysWaiting: 3 },
+            { name: 'Maruti Suzuki', industry: 'Automotive', score: 85, grade: 'A', probability: 76, action: 'Send customized proposal', daysWaiting: 6 },
+            { name: 'Samsung Electronics', industry: 'Electronics', score: 79, grade: 'B+', probability: 71, action: 'Schedule technical consultation', daysWaiting: 9 },
+            { name: 'Sun Pharma', industry: 'Pharmaceuticals', score: 72, grade: 'B+', probability: 65, action: 'Share compliance documentation', daysWaiting: 11 },
+            { name: 'Raymond Textiles', industry: 'Textiles', score: 64, grade: 'B', probability: 58, action: 'Follow-up call scheduled', daysWaiting: 14 }
+        ],
+        atRiskCustomers: [
+            { name: 'Ashok Leyland', risk: 87, level: 'Critical', daysToChurn: 39, revenueRisk: '₹1.2 Cr ($0.143M)', intervention: 'Executive engagement scheduled' },
+            { name: 'Hero MotoCorp', risk: 72, level: 'High', daysToChurn: 84, revenueRisk: '₹0.85 Cr ($0.101M)', intervention: 'Account review pending' },
+            { name: 'Escorts Limited', risk: 68, level: 'High', daysToChurn: 96, revenueRisk: '₹0.62 Cr ($0.074M)', intervention: 'Retention offer sent' },
+            { name: 'Bharat Forge', risk: 55, level: 'Medium', daysToChurn: 135, revenueRisk: '₹0.45 Cr ($0.054M)', intervention: 'Monitoring' },
+            { name: 'Apollo Tyres', risk: 49, level: 'Medium', daysToChurn: 153, revenueRisk: '₹0.38 Cr ($0.045M)', intervention: 'Quarterly review scheduled' },
+            { name: 'Thermax Limited', risk: 81, level: 'Critical', daysToChurn: 57, revenueRisk: '₹0.95 Cr ($0.113M)', intervention: 'Urgent action required' },
+            { name: 'Cummins India', risk: 76, level: 'High', daysToChurn: 72, revenueRisk: '₹0.78 Cr ($0.093M)', intervention: 'Contract renegotiation' },
+            { name: 'SKF India', risk: 63, level: 'High', daysToChurn: 111, revenueRisk: '₹0.55 Cr ($0.065M)', intervention: 'Service improvement plan' },
+            { name: 'Siemens Limited', risk: 58, level: 'Medium', daysToChurn: 126, revenueRisk: '₹0.48 Cr ($0.057M)', intervention: 'Product upgrade offered' },
+            { name: 'ABB India', risk: 52, level: 'Medium', daysToChurn: 144, revenueRisk: '₹0.41 Cr ($0.049M)', intervention: 'Customer feedback session' },
+            { name: 'Schneider Electric', risk: 45, level: 'Medium', daysToChurn: 165, revenueRisk: '₹0.35 Cr ($0.042M)', intervention: 'Regular check-ins' },
+            { name: 'Honeywell Automation', risk: 79, level: 'High', daysToChurn: 63, revenueRisk: '₹0.88 Cr ($0.105M)', intervention: 'Executive visit planned' },
+            { name: 'Emerson Process', risk: 66, level: 'High', daysToChurn: 102, revenueRisk: '₹0.58 Cr ($0.069M)', intervention: 'Technical support enhanced' },
+            { name: 'Rockwell Automation', risk: 54, level: 'Medium', daysToChurn: 138, revenueRisk: '₹0.43 Cr ($0.051M)', intervention: 'Training sessions offered' },
+            { name: 'Festo India', risk: 48, level: 'Medium', daysToChurn: 156, revenueRisk: '₹0.37 Cr ($0.044M)', intervention: 'Performance review' }
+        ]
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+        initializeNavigation();
+        initializeForms();
+        renderSampleLeads();
+        renderAtRiskCustomers();
+        renderLeadQueue();
+        drawLeadDistributionChart();
+        drawSegmentationChart();
+        updateRangeValues();
+        });
+
+        // Navigation
+        function initializeNavigation() {
+        const navButtons = document.querySelectorAll('.nav-btn');
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+            const targetView = btn.getAttribute('data-view');
+            switchView(targetView);
+            });
+        });
+        }
+
+        function switchView(viewName) {
+        // Update nav buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-view') === viewName) {
+            btn.classList.add('active');
+            }
+        });
+
+        // Update views
+        document.querySelectorAll('.view').forEach(view => {
+            view.classList.remove('active');
+        });
+        document.getElementById(viewName).classList.add('active');
+        appState.currentView = viewName;
+        }
+
+        // Form Initialization
+        function initializeForms() {
+        // Lead Scoring Form
+        const leadForm = document.getElementById('leadScoringForm');
+        leadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            calculateLeadScore();
+        });
+
+        // CLV Prediction Form
+        const clvForm = document.getElementById('clvPredictionForm');
+        clvForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            calculateCLV();
+        });
+
+        // Churn Analysis Form
+        const churnForm = document.getElementById('churnAnalysisForm');
+        churnForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            calculateChurnRisk();
+        });
+        }
+
+        // Range Value Updates
+        function updateRangeValues() {
+        const emailClickRate = document.getElementById('emailClickRate');
+        const emailClickRateValue = document.getElementById('emailClickRateValue');
+        emailClickRate.addEventListener('input', () => {
+            emailClickRateValue.textContent = emailClickRate.value;
+        });
+
+        const usageDecline = document.getElementById('usageDecline');
+        const usageDeclineValue = document.getElementById('usageDeclineValue');
+        usageDecline.addEventListener('input', () => {
+            usageDeclineValue.textContent = usageDecline.value;
+        });
+
+        const engagementScore = document.getElementById('engagementScore');
+        const engagementScoreValue = document.getElementById('engagementScoreValue');
+        engagementScore.addEventListener('input', () => {
+            engagementScoreValue.textContent = engagementScore.value;
+        });
+        }
+
+        // Lead Scoring Calculation
+        function calculateLeadScore() {
+        const companyName = document.getElementById('companyName').value;
+        const industry = document.getElementById('industry').value;
+        const companySize = document.getElementById('companySize').value;
+        const demoRequested = document.getElementById('demoRequested').checked;
+        const pricingVisits = parseInt(document.getElementById('pricingVisits').value) || 0;
+        const emailClickRate = parseInt(document.getElementById('emailClickRate').value) || 0;
+        const websiteVisits = parseInt(document.getElementById('websiteVisits').value) || 0;
+        const contentDownloads = parseInt(document.getElementById('contentDownloads').value) || 0;
+        const daysSinceFirstTouch = parseInt(document.getElementById('daysSinceFirstTouch').value) || 0;
+
+        // Base Score
+        let score = 50;
+
+        // Add points for engagement
+        if (demoRequested) score += 25;
+        score += Math.min(pricingVisits * 2, 20);
+        score += Math.min(emailClickRate * 0.3, 15);
+        score += Math.min(websiteVisits * 0.5, 20);
+        score += Math.min(contentDownloads * 2, 15);
+
+        // Industry factor
+        const industryFactors = {
+            'Automotive': 1.1,
+            'Electronics': 1.05,
+            'FMCG': 1.0,
+            'Pharmaceuticals': 0.95,
+            'Textiles': 0.9
+        };
+        score *= industryFactors[industry] || 1.0;
+
+        // Company size factor
+        const sizeFactors = {
+            'enterprise': 1.2,
+            'large': 1.1,
+            'medium': 1.0,
+            'small': 0.85
+        };
+        score *= sizeFactors[companySize] || 1.0;
+
+        // Days since first touch adjustment
+        if (daysSinceFirstTouch <= 30) score += 10;
+        else if (daysSinceFirstTouch <= 90) score += 5;
+        else if (daysSinceFirstTouch > 180) score -= 5;
+
+        // Cap score
+        score = Math.max(0, Math.min(100, Math.round(score)));
+
+        // Calculate grade and probability
+        const grade = getGrade(score);
+        const probability = Math.round((score / 100) * 90);
+        const confidenceInterval = `${Math.max(0, probability - 5)}% - ${Math.min(100, probability + 5)}%`;
+        const salesCycle = getSalesCycle(score);
+
+        // Display results
+        displayLeadScoreResults(score, grade, probability, confidenceInterval, salesCycle, {
+            demoRequested,
+            pricingVisits,
+            emailClickRate,
+            websiteVisits,
+            contentDownloads,
+            industry,
+            companySize
+        });
+        }
+
+        function getGrade(score) {
+        if (score >= 90) return 'A+';
+        if (score >= 80) return 'A';
+        if (score >= 70) return 'B+';
+        if (score >= 60) return 'B';
+        if (score >= 40) return 'C';
+        return 'D';
+        }
+
+        function getSalesCycle(score) {
+        if (score >= 90) return '30-45 days';
+        if (score >= 80) return '45-60 days';
+        if (score >= 70) return '60-90 days';
+        if (score >= 60) return '90-120 days';
+        return '120+ days';
+        }
+
+        function displayLeadScoreResults(score, grade, probability, confidenceInterval, salesCycle, factors) {
+        const resultsDiv = document.getElementById('leadScoreResults');
+        resultsDiv.style.display = 'block';
+
+        // Update score display
+        const scoreCircle = document.getElementById('scoreCircle');
+        const scoreNumber = document.getElementById('scoreNumber');
+        const scoreGrade = document.getElementById('scoreGrade');
+
+        scoreNumber.textContent = score;
+        scoreGrade.textContent = grade;
+
+        // Color code based on grade
+        const gradeColors = {
+            'A+': '#22c55e',
+            'A': '#16a34a',
+            'B+': '#3b82f6',
+            'B': '#f59e0b',
+            'C': '#f97316',
+            'D': '#ef4444'
+        };
+        scoreCircle.style.borderColor = gradeColors[grade];
+        scoreCircle.style.background = `${gradeColors[grade]}15`;
+
+        // Update metrics
+        document.getElementById('conversionProb').textContent = `${probability}%`;
+        document.getElementById('confidenceInterval').textContent = confidenceInterval;
+        document.getElementById('salesCycle').textContent = salesCycle;
+
+        // Contributing factors
+        const factorsContainer = document.getElementById('contributingFactors');
+        const topFactors = [
+            { name: 'Demo Requested', value: factors.demoRequested ? 25 : 0 },
+            { name: 'Pricing Page Visits', value: Math.min(factors.pricingVisits * 2, 20) },
+            { name: 'Email Engagement', value: Math.min(factors.emailClickRate * 0.3, 15) },
+            { name: 'Website Activity', value: Math.min(factors.websiteVisits * 0.5, 20) },
+            { name: 'Content Downloads', value: Math.min(factors.contentDownloads * 2, 15) }
+        ].sort((a, b) => b.value - a.value).slice(0, 5);
+
+        factorsContainer.innerHTML = topFactors.map(factor => `
+            <div class="factor-item">
+            <div class="factor-header">
+                <span>${factor.name}</span>
+                <span>${factor.value.toFixed(1)} pts</span>
+            </div>
+            <div class="factor-bar">
+                <div class="factor-fill" style="width: ${(factor.value / 25) * 100}%"></div>
+            </div>
+            </div>
+        `).join('');
+
+        // Recommended actions
+        const actionsContainer = document.getElementById('recommendedActions');
+        const actions = getRecommendedActions(score, grade);
+        actionsContainer.innerHTML = `<ul class="action-list">${actions.map(action => `<li class="action-item">${action}</li>`).join('')}</ul>`;
+
+        // Scroll to results
+        resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function getRecommendedActions(score, grade) {
+        if (grade === 'A+' || grade === 'A') {
+            return [
+            'Schedule executive-level demo within 24-48 hours',
+            'Assign dedicated sales representative',
+            'Send personalized ROI calculator and case studies',
+            'Fast-track to decision-maker engagement',
+            'Prepare customized proposal with pricing'
+            ];
+        } else if (grade === 'B+' || grade === 'B') {
+            return [
+            'Invite to product webinar or virtual demo',
+            'Share relevant industry case studies',
+            'Add to targeted email nurture sequence',
+            'Schedule technical consultation call',
+            'Provide product comparison guide'
+            ];
+        } else {
+            return [
+            'Add to educational email campaign',
+            'Share industry reports and whitepapers',
+            'Monitor engagement over next 30 days',
+            'Consider lead score improvement triggers',
+            'Re-evaluate qualification criteria'
+            ];
+        }
+        }
+
+        // CLV Calculation
+        function calculateCLV() {
+        const customerName = document.getElementById('customerName').value;
+        const industry = document.getElementById('clvIndustry').value;
+        const initialPurchase = parseFloat(document.getElementById('initialPurchase').value) || 0;
+        const purchaseFrequency = parseInt(document.getElementById('purchaseFrequency').value) || 1;
+        const avgOrderValue = parseFloat(document.getElementById('avgOrderValue').value) || 0;
+        const productCategories = parseInt(document.getElementById('productCategories').value) || 1;
+        const supportService = document.getElementById('supportService').value === 'yes';
+        const contractLength = parseInt(document.getElementById('contractLength').value) || 1;
+        const paymentTimeliness = document.getElementById('paymentTimeliness').value;
+        const usageTrend = document.getElementById('usageTrend').value;
+        const referralMade = document.getElementById('referralMade').value === 'yes';
+
+        // Base CLV calculation
+        let clv = initialPurchase * purchaseFrequency * contractLength * 1.2;
+
+        // Adjustments
+        clv += productCategories * 5; // Add 5L per category
+        if (supportService) clv += 15; // Add 15L for support
+
+        // Payment timeliness adjustment
+        if (paymentTimeliness === 'always') clv *= 1.2;
+        else if (paymentTimeliness === 'frequent') clv *= 0.85;
+
+        // Usage trend adjustment
+        if (usageTrend === 'growing') clv *= 1.3;
+        else if (usageTrend === 'declining') clv *= 0.75;
+
+        // Referral bonus
+        if (referralMade) clv += 10.5;
+
+        // Convert to Crores
+        const clvCrores = clv / 100;
+        const clvUSD = (clvCrores * 10000000) / 84; // Convert to USD
+
+        // Determine segment
+        const segment = getSegment(clvCrores);
+
+        // Display results
+        displayCLVResults(customerName, clvCrores, clvUSD, segment, contractLength, {
+            productCategories,
+            supportService,
+            paymentTimeliness,
+            usageTrend,
+            referralMade
+        });
+        }
+
+        function getSegment(clvCrores) {
+        if (clvCrores >= 2) return 'Platinum';
+        if (clvCrores >= 1) return 'Gold';
+        if (clvCrores >= 0.5) return 'Silver';
+        return 'Bronze';
+        }
+
+        function displayCLVResults(customerName, clvCrores, clvUSD, segment, years, factors) {
+        const resultsDiv = document.getElementById('clvResults');
+        resultsDiv.style.display = 'block';
+
+        // Update CLV display
+        document.getElementById('clvValue').textContent = `₹${clvCrores.toFixed(2)} Cr`;
+        document.getElementById('clvUsd').textContent = `$${(clvUSD / 1000000).toFixed(3)}M`;
+        
+        const segmentBadge = document.getElementById('segmentBadge');
+        segmentBadge.textContent = segment;
+        segmentBadge.className = `segment-badge ${segment.toLowerCase()}`;
+
+        // CLV Breakdown by year
+        const breakdownContainer = document.getElementById('clvBreakdown');
+        const yearlyValue = clvCrores / years;
+        let breakdownHTML = '';
+        for (let i = 1; i <= years; i++) {
+            const percentage = (yearlyValue / clvCrores) * 100;
+            breakdownHTML += `
+            <div class="year-bar">
+                <div class="year-header">
+                <span>Year ${i}</span>
+                <span>₹${yearlyValue.toFixed(2)} Cr</span>
+                </div>
+                <div class="year-progress">
+                <div class="year-fill" style="width: ${percentage}%">₹${yearlyValue.toFixed(2)} Cr</div>
+                </div>
+            </div>
+            `;
+        }
+        breakdownContainer.innerHTML = breakdownHTML;
+
+        // Value drivers
+        const driversContainer = document.getElementById('valueDrivers');
+        const drivers = [
+            { name: `${factors.productCategories} Product Categories`, positive: factors.productCategories > 4 },
+            { name: factors.supportService ? 'Support Service Subscription' : 'No Support Service', positive: factors.supportService },
+            { name: getPaymentLabel(factors.paymentTimeliness), positive: factors.paymentTimeliness === 'always' },
+            { name: getTrendLabel(factors.usageTrend), positive: factors.usageTrend === 'growing' },
+            { name: factors.referralMade ? 'Customer Referrals' : 'No Referrals', positive: factors.referralMade }
+        ];
+
+        driversContainer.innerHTML = drivers.map(driver => `
+            <div class="driver-item">
+            <span class="driver-indicator ${driver.positive ? 'positive' : 'negative'}">${driver.positive ? '📈' : '📉'}</span>
+            <span>${driver.name}</span>
+            </div>
+        `).join('');
+
+        // Engagement strategy
+        const strategyContainer = document.getElementById('engagementStrategy');
+        strategyContainer.innerHTML = `<div class="strategy-box">${getEngagementStrategy(segment)}</div>`;
+
+        // Upsell opportunities
+        const upsellContainer = document.getElementById('upsellOpportunities');
+        const opportunities = getUpsellOpportunities(segment, factors);
+        upsellContainer.innerHTML = opportunities.map(opp => `<div class="upsell-item">${opp}</div>`).join('');
+
+        // Retention priority
+        const retentionContainer = document.getElementById('retentionPriority');
+        retentionContainer.innerHTML = `Retention Priority: <strong>${segment === 'Platinum' || segment === 'Gold' ? 'CRITICAL' : segment === 'Silver' ? 'HIGH' : 'MEDIUM'}</strong>`;
+
+        resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function getPaymentLabel(timeliness) {
+        if (timeliness === 'always') return 'Always On-Time Payments';
+        if (timeliness === 'occasional') return 'Occasional Payment Delays';
+        return 'Frequent Payment Delays';
+        }
+
+        function getTrendLabel(trend) {
+        if (trend === 'growing') return 'Growing Usage Pattern';
+        if (trend === 'stable') return 'Stable Usage Pattern';
+        return 'Declining Usage Pattern';
+        }
+
+        function getEngagementStrategy(segment) {
+        const strategies = {
+            'Platinum': 'Dedicated account manager with quarterly business reviews, priority support, exclusive access to new features, and executive-level relationship building.',
+            'Gold': 'Named account executive with semi-annual strategic check-ins, enhanced support tier, early access to new products, and personalized training.',
+            'Silver': 'Regional account manager with annual reviews, standard support with priority queue, regular product updates, and group training sessions.',
+            'Bronze': 'Standard support with self-service resources, quarterly email updates, online training materials, and community forum access.'
+        };
+        return strategies[segment];
+        }
+
+        function getUpsellOpportunities(segment, factors) {
+        const opportunities = [];
+        
+        if (!factors.supportService) {
+            opportunities.push('Support Service Subscription - Increase CLV by ₹15L');
+        }
+        
+        if (factors.productCategories < 5) {
+            opportunities.push(`Expand to ${8 - factors.productCategories} additional product categories`);
+        }
+        
+        if (segment === 'Bronze' || segment === 'Silver') {
+            opportunities.push('Multi-year contract upgrade for 15% discount');
+        }
+        
+        opportunities.push('Training and certification programs');
+        opportunities.push('API integration for automated ordering');
+        
+        return opportunities;
+        }
+
+        // Churn Risk Calculation
+        function calculateChurnRisk() {
+        const customerName = document.getElementById('churnCustomerName').value;
+        const lastPurchaseDate = new Date(document.getElementById('lastPurchaseDate').value);
+        const usageDecline = parseInt(document.getElementById('usageDecline').value) || 0;
+        const supportTickets = parseInt(document.getElementById('supportTickets').value) || 0;
+        const paymentDelays = parseInt(document.getElementById('paymentDelays').value) || 0;
+        const engagementScore = parseInt(document.getElementById('engagementScore').value) || 50;
+        const contractRenewalDate = new Date(document.getElementById('contractRenewalDate').value);
+        const npsScore = parseInt(document.getElementById('npsScore').value) || 7;
+        const recentCommunication = document.getElementById('recentCommunication').value;
+
+        // Base risk
+        let risk = 30;
+
+        // Days since last purchase
+        const daysSinceLastPurchase = Math.floor((new Date() - lastPurchaseDate) / (1000 * 60 * 60 * 24));
+        risk += Math.min(daysSinceLastPurchase / 3, 30);
+
+        // Usage decline
+        risk += usageDecline;
+
+        // Support tickets
+        risk += supportTickets * 2;
+
+        // Payment delays
+        risk += paymentDelays * 5;
+
+        // Low engagement
+        risk += (100 - engagementScore) * 0.3;
+
+        // Days to renewal
+        const daysToRenewal = Math.floor((contractRenewalDate - new Date()) / (1000 * 60 * 60 * 24));
+        if (daysToRenewal < 60 && daysToRenewal > 0) risk += 15;
+
+        // NPS score
+        if (npsScore < 7) risk += 10;
+
+        // Communication
+        if (recentCommunication === '3+months') risk += 20;
+        else if (recentCommunication === '1-3months') risk += 10;
+
+        // Cap risk
+        risk = Math.max(0, Math.min(100, Math.round(risk)));
+
+        // Calculate other metrics
+        const level = getRiskLevel(risk);
+        const daysToChurn = Math.round((100 - risk) * 3);
+        const interventionWindow = daysToChurn > 60 ? '60-day optimal window' : `${daysToChurn}-day critical window`;
+        const revenueAtRisk = estimateRevenueAtRisk(risk);
+
+        // Display results
+        displayChurnResults(customerName, risk, level, daysToChurn, interventionWindow, revenueAtRisk, {
+            usageDecline,
+            supportTickets,
+            paymentDelays,
+            engagementScore,
+            npsScore,
+            daysSinceLastPurchase
+        });
+        }
+
+        function getRiskLevel(risk) {
+        if (risk >= 80) return 'Critical';
+        if (risk >= 60) return 'High';
+        if (risk >= 40) return 'Medium';
+        return 'Low';
+        }
+
+        function estimateRevenueAtRisk(risk) {
+        const baseRevenue = 50 + (risk / 100) * 100; // ₹50L to ₹150L based on risk
+        const inr = baseRevenue / 100; // Convert to Crores
+        const usd = (inr * 10000000) / 84;
+        return `₹${inr.toFixed(2)} Cr ($${(usd / 1000000).toFixed(3)}M)`;
+        }
+
+        function displayChurnResults(customerName, risk, level, daysToChurn, interventionWindow, revenueAtRisk, factors) {
+        const resultsDiv = document.getElementById('churnResults');
+        resultsDiv.style.display = 'block';
+
+        // Draw gauge
+        drawChurnGauge(risk);
+
+        // Update percentage and badge
+        document.getElementById('churnPercentage').textContent = `${risk}%`;
+        
+        const riskBadge = document.getElementById('riskBadge');
+        riskBadge.textContent = level;
+        riskBadge.className = `risk-badge ${level.toLowerCase()}`;
+
+        // Update metrics
+        document.getElementById('daysToChurn').textContent = `${daysToChurn} days`;
+        document.getElementById('interventionWindow').textContent = interventionWindow;
+        document.getElementById('revenueAtRisk').textContent = revenueAtRisk;
+
+        // Churn factors
+        const factorsContainer = document.getElementById('churnFactors');
+        const topFactors = [
+            { name: 'Usage Decline', value: factors.usageDecline },
+            { name: 'Support Tickets', value: factors.supportTickets * 2 },
+            { name: 'Payment Delays', value: factors.paymentDelays * 5 },
+            { name: 'Low Engagement', value: Math.round((100 - factors.engagementScore) * 0.3) },
+            { name: 'Days Since Purchase', value: Math.min(Math.round(factors.daysSinceLastPurchase / 3), 30) }
+        ].sort((a, b) => b.value - a.value).slice(0, 5);
+
+        factorsContainer.innerHTML = topFactors.map(factor => `
+            <div class="factor-item">
+            <div class="factor-header">
+                <span>${factor.name}</span>
+                <span>+${factor.value}% risk</span>
+            </div>
+            <div class="factor-bar">
+                <div class="factor-fill" style="width: ${factor.value}%; background: var(--color-error);"></div>
+            </div>
+            </div>
+        `).join('');
+
+        // Retention actions
+        const actionsContainer = document.getElementById('retentionActions');
+        const actions = getRetentionActions(level);
+        actionsContainer.innerHTML = `<ul class="action-list">${actions.map(action => `<li class="action-item">${action}</li>`).join('')}</ul>`;
+
+        // Retention cost
+        const costContainer = document.getElementById('retentionCost');
+        const cost = estimateRetentionCost(risk);
+        costContainer.innerHTML = `<div class="strategy-box">Expected retention investment: <strong>₹${cost}L</strong> (15-20% of revenue at risk)</div>`;
+
+        resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function getRetentionActions(level) {
+        if (level === 'Critical') {
+            return [
+            'URGENT: Executive-level engagement within 24 hours',
+            'Conduct comprehensive account review',
+            'Offer contract renegotiation with incentives',
+            'Deploy dedicated retention specialist',
+            'Propose custom solution to address pain points'
+            ];
+        } else if (level === 'High') {
+            return [
+            'Schedule account manager meeting within 1 week',
+            'Conduct satisfaction survey and address concerns',
+            'Offer product upgrade or additional services',
+            'Enhance support and training resources',
+            'Create win-back campaign with special offers'
+            ];
+        } else if (level === 'Medium') {
+            return [
+            'Regular check-in calls to monitor satisfaction',
+            'Share new features and product updates',
+            'Invite to customer success webinars',
+            'Provide usage optimization recommendations',
+            'Gather feedback for product improvements'
+            ];
+        } else {
+            return [
+            'Continue standard engagement cadence',
+            'Monitor engagement metrics monthly',
+            'Share relevant case studies and content',
+            'Maintain regular communication schedule',
+            'Proactive support for any issues'
+            ];
+        }
+        }
+
+        function estimateRetentionCost(risk) {
+        return Math.round(10 + (risk / 100) * 40); // ₹10L to ₹50L
+        }
+
+        // Render Sample Leads Table
+        function renderSampleLeads() {
+        const tbody = document.getElementById('sampleLeadsTable');
+        tbody.innerHTML = appState.sampleLeads.map(lead => `
+            <tr>
+            <td>${lead.name}</td>
+            <td>${lead.industry}</td>
+            <td><strong>${lead.score}</strong></td>
+            <td><span class="status grade-${lead.grade.toLowerCase().replace('+', '-plus')}">${lead.grade}</span></td>
+            <td>${lead.probability}%</td>
+            <td>${lead.action}</td>
+            <td><button class="btn btn--sm btn--secondary" onclick="showLeadDetails('${lead.name}')">View</button></td>
+            </tr>
+        `).join('');
+        }
+
+        // Render At-Risk Customers Table
+        function renderAtRiskCustomers() {
+        const tbody = document.getElementById('atRiskCustomersTable');
+        tbody.innerHTML = appState.atRiskCustomers.map(customer => `
+            <tr>
+            <td>${customer.name}</td>
+            <td><strong>${customer.risk}%</strong></td>
+            <td><span class="risk-badge ${customer.level.toLowerCase()}">${customer.level}</span></td>
+            <td>${customer.daysToChurn} days</td>
+            <td>${customer.revenueRisk}</td>
+            <td>${customer.intervention}</td>
+            <td><button class="btn btn--sm btn--primary">Act Now</button></td>
+            </tr>
+        `).join('');
+        }
+
+        // Render Lead Queue
+        function renderLeadQueue() {
+        const tbody = document.getElementById('leadQueueTable');
+        const leads = [...appState.sampleLeads].sort((a, b) => b.score - a.score).slice(0, 20);
+        
+        tbody.innerHTML = leads.map(lead => `
+            <tr>
+            <td>${lead.name}</td>
+            <td>${lead.industry}</td>
+            <td><strong>${lead.score}</strong></td>
+            <td><span class="status grade-${lead.grade.toLowerCase().replace('+', '-plus')}">${lead.grade}</span></td>
+            <td>${lead.daysWaiting} days</td>
+            <td>
+                <button class="btn btn--sm btn--primary" style="margin-right: 4px;">Call</button>
+                <button class="btn btn--sm btn--secondary" style="margin-right: 4px;">Email</button>
+                <button class="btn btn--sm btn--secondary">Demo</button>
+            </td>
+            </tr>
+        `).join('');
+        }
+
+        // Show Lead Details Modal
+        function showLeadDetails(leadName) {
+        const lead = appState.sampleLeads.find(l => l.name === leadName);
+        if (!lead) return;
+
+        const modal = document.getElementById('leadDetailsModal');
+        document.getElementById('modalLeadName').textContent = lead.name;
+        document.getElementById('modalLeadDetails').innerHTML = `
+            <div style="display: grid; gap: var(--space-16);">
+            <div>
+                <strong>Industry:</strong> ${lead.industry}
+            </div>
+            <div>
+                <strong>Lead Score:</strong> ${lead.score} (Grade ${lead.grade})
+            </div>
+            <div>
+                <strong>Conversion Probability:</strong> ${lead.probability}%
+            </div>
+            <div>
+                <strong>Days Waiting:</strong> ${lead.daysWaiting} days
+            </div>
+            <div>
+                <strong>Priority Action:</strong> ${lead.action}
+            </div>
+            <div style="margin-top: var(--space-16); padding-top: var(--space-16); border-top: 1px solid var(--color-border);">
+                <strong>Feature Breakdown:</strong>
+                <ul style="margin-top: var(--space-8); padding-left: var(--space-20);">
+                <li>Engagement Score: ${Math.round(lead.score * 0.4)}</li>
+                <li>Company Fit: ${Math.round(lead.score * 0.3)}</li>
+                <li>Buying Intent: ${Math.round(lead.score * 0.2)}</li>
+                <li>Timing: ${Math.round(lead.score * 0.1)}</li>
+                </ul>
+            </div>
+            </div>
+        `;
+        modal.classList.add('active');
+        }
+
+        // Close Modal
+        function closeModal() {
+        document.getElementById('leadDetailsModal').classList.remove('active');
+        }
+
+        // Draw Lead Distribution Chart
+        function drawLeadDistributionChart() {
+        const canvas = document.getElementById('leadDistributionChart');
+        const ctx = canvas.getContext('2d');
+        
+        const data = [
+            { grade: 'A+', count: 450, color: '#22c55e' },
+            { grade: 'A', count: 450, color: '#16a34a' },
+            { grade: 'B+', count: 750, color: '#3b82f6' },
+            { grade: 'B', count: 1100, color: '#f59e0b' },
+            { grade: 'C', count: 1500, color: '#f97316' },
+            { grade: 'D', count: 750, color: '#ef4444' }
+        ];
+
+        const maxCount = Math.max(...data.map(d => d.count));
+        const barWidth = canvas.width / data.length - 20;
+        const padding = 40;
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw bars
+        data.forEach((item, index) => {
+            const barHeight = (item.count / maxCount) * (canvas.height - padding * 2);
+            const x = index * (barWidth + 20) + 20;
+            const y = canvas.height - padding - barHeight;
+
+            ctx.fillStyle = item.color;
+            ctx.fillRect(x, y, barWidth, barHeight);
+
+            // Draw labels
+            ctx.fillStyle = '#666';
+            ctx.font = '12px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(item.grade, x + barWidth / 2, canvas.height - padding + 20);
+            ctx.fillText(item.count, x + barWidth / 2, y - 5);
+        });
+        }
+
+        // Draw Segmentation Pie Chart
+        function drawSegmentationChart() {
+        const canvas = document.getElementById('segmentationChart');
+        const ctx = canvas.getContext('2d');
+        
+        const data = [
+            { segment: 'Platinum', count: 125, color: '#FFD700' },
+            { segment: 'Gold', count: 340, color: '#C0C0C0' },
+            { segment: 'Silver', count: 890, color: '#CD7F32' },
+            { segment: 'Bronze', count: 1645, color: '#999999' }
+        ];
+
+        const total = data.reduce((sum, item) => sum + item.count, 0);
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = Math.min(centerX, centerY) - 20;
+
+        let currentAngle = -Math.PI / 2;
+
+        data.forEach(item => {
+            const sliceAngle = (item.count / total) * 2 * Math.PI;
+
+            // Draw slice
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+            ctx.closePath();
+            ctx.fillStyle = item.color;
+            ctx.fill();
+
+            // Draw label
+            const labelAngle = currentAngle + sliceAngle / 2;
+            const labelX = centerX + Math.cos(labelAngle) * (radius * 0.7);
+            const labelY = centerY + Math.sin(labelAngle) * (radius * 0.7);
+            
+            ctx.fillStyle = '#000';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(item.segment, labelX, labelY - 5);
+            ctx.font = '11px sans-serif';
+            ctx.fillText(`${Math.round((item.count / total) * 100)}%`, labelX, labelY + 10);
+
+            currentAngle += sliceAngle;
+        });
+        }
+
+        // Draw Churn Gauge
+        function drawChurnGauge(risk) {
+        const canvas = document.getElementById('churnGauge');
+        const ctx = canvas.getContext('2d');
+        
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = Math.min(centerX, centerY) - 20;
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Background arc
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0.75 * Math.PI, 0.25 * Math.PI);
+        ctx.lineWidth = 20;
+        ctx.strokeStyle = '#e5e7eb';
+        ctx.stroke();
+
+        // Risk arc
+        const riskAngle = 0.75 * Math.PI + (risk / 100) * 1.5 * Math.PI;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0.75 * Math.PI, riskAngle);
+        ctx.lineWidth = 20;
+        
+        // Color based on risk level
+        if (risk >= 80) ctx.strokeStyle = '#ef4444';
+        else if (risk >= 60) ctx.strokeStyle = '#f97316';
+        else if (risk >= 40) ctx.strokeStyle = '#f59e0b';
+        else ctx.strokeStyle = '#22c55e';
+        
+        ctx.stroke();
+        }
+    </script>
+</body>
+</html>
